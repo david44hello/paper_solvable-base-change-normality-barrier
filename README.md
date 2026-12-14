@@ -1,24 +1,17 @@
-# Langlands Base Change Breaks the Normality Barrier in Solvable Extensions
+# Unregularized local Langlands monodromy peeling, primitive solvable semidirect reduction, rank-4/5 virtual Satake cancellation, unipotent subspace stabilization, and central `A₅` projective classification for solvable base change
 
-**Author:** Dave Goel  
-**Version:** v1.02 (First version: December 14, 2026; This version: December 14, 2026)  
-**Format:** Standalone pure-hand preprint (`37` pages, `3` figures, `1` table; Lean 4 formalization queued for `v2`)
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `SolvableBaseChange` proof modules. Lean proves five unconditional pure-Mathlib mathematical pillars of Sections 2–7 and Appendix A of [*Langlands Base Change Breaks the Normality Barrier in Solvable Extensions*](https://doi.org/10.5281/zenodo.25184769): semisimple Weil support injectivity and unregularized `SL₂` monodromy-kernel endpoint peeling injectivity (Lemmas 2.2, 6.1, 6.4), primitive solvable semidirect reduction with exact complex permutation-character and Frobenius cycle Euler identities (Sections 3.1, 4.3–4.4), rank-4 and rank-5 virtual Satake cancellation with division-free Laurent identities and three-CM common descent (Sections 5.2–5.4), characteristic-zero unipotent subspace stabilization with `Sym^m` and degree-2 Siegel exponents (Prop. 7.1, Lemma 7.4, Cor. 7.5), and finite central `A₅` extension commutator structure with `SU(2)` half-turns, `SO(4)` 5-cycle golden roots, and 9-type projective character-norm separation (Lemma 7.7, Prop. A.1).
 
-## Public Preprint Links
+| Pillar | Verified result |
+|---|---|
+| Local Langlands Weil support & unregularized `SL₂` monodromy peeling (Lemmas 2.2, 6.1, 6.4) | Proves equal-length uniqueness, unequal-length nesting, and full injectivity of pointwise semisimple Weil support multiplicity on multisets of unitary generic blocks (`-1/2 < b < 1/2`, `h ≥ 1`); proves minimum kernel endpoint `e = b + (h - 1)/2` bucket uniqueness and full strong-induction peeling injectivity on paired multisets without regularity; and proves infinite vertical progressions of solutions to `exp(-s log q) = z₀` escaping any finite horizontal set. |
+| Primitive solvable semidirect reduction & permutation character / cycle Euler (§§3.1, 4.3–4.4) | Proves prime-index normal orbit dichotomy (`1` or `p` equal-size orbits); proves for finite solvable `G` with maximal core-free `H` and minimal nontrivial normal `N` that `N` is elementary abelian, `G = N ⋉ H` with regular `N`-action on `G/H`, and prime-index `J ⊴ H` yields `N ⋉ J ⊴ G` with strict drops; and proves exact complex permutation-character decomposition plus `∏_{j < f} (1 - ζ^j X α) = 1 - (X α)^f` and its cycle-power trace formula. |
+| Rank-4/5 virtual Satake cancellation, Laurent identities & 3-CM descent (§§5.2–5.4) | Proves exact rank-4 `2+2` exterior-square cancellation, order-at-1 dichotomy, and dual recovery; proves rank-5 `2+3` duality and virtual cancellation, rank-5 `2+2+1` division-free Laurent identities `U_k, V_k` (`∀ k : ℕ`), full 5-root virtual identity, and unconditional 3-element multiset elimination `{a/x, xb, c²} = {a, b, c²y²/x} → a = xb ∧ y² = x` (`x ≠ 1`); and proves three-involution common descent `∃! ρ ∈ D₁ ∩ D₂ ∩ D₃`. |
+| Unipotent subspace stabilization & `Sym^m` / Siegel exponents (Prop. 7.1, Lem. 7.4, Cor. 7.5) | Proves over any characteristic-0 field `K` that a unipotent operator `T : Module.End K V` (`(T - 1)^N = 0`) with `T^k(W) ≤ W` (`k ≥ 1`) stabilizes `W`; proves `Sym^m` infinitesimal exponent distinctness and `m/2 + ℤ` lattice; and proves degree-2 Siegel weight `k ≥ 3` spin/standard distinctness and 6-pairwise-sum identity. |
+| Central `A₅` extensions, `SU(2)` half-turns, `SO(4)` golden roots & 9-type separation (Lem. 7.7, Prop. A.1) | Proves `Fintype.card (alternatingGroup (Fin 5)) = 60`, `[A₅, A₅] = A₅`, and for every finite central extension `π : H →* A₅`, `π(H') = A₅`, `H' ⊔ ker π = ⊤`, `H'` is perfect, and `H' ≤ N` for solvable `H/N`; proves Klein-four central lift commutator `κ² = 1`, concrete `SU(2)` half-turns `[i σ₁, i σ₂] = -I₂`, `SO(4)` 5-cycle golden roots of `X² - X - 1 = 0`, and all 9 projective squared-modulus trace profiles having class-weighted sum `60` and pairwise row separation. |
 
-- **Zenodo (all versions, durable Concept DOI):** https://doi.org/10.5281/zenodo.25184769
-- **Zenodo (v1.02 snapshot DOI):** https://doi.org/10.5281/zenodo.25184770
-- **Hexagon Math:** Submission queued (durable link to be added upon publication)
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Abstract
+The sole comparison covers `SolvableBaseChangeTarget.solvable_base_change_core_engines` (Sections 2–7 and Appendix A of the [public `v1.02` TeX](https://github.com/david44hello/paper_solvable-base-change-normality-barrier/blob/06f3a7b43a35e2672b4287ddd29ce9d402ed7a0f/paper/Goel_solvable_base_change_normality_barrier_v1.02.tex); sole parent `main` `06f3a7b43a35e2672b4287ddd29ce9d402ed7a0f`). External cited theorems from the Langlands program (Arthur–Clozel cyclic transfer, HLTT/Varma/AHTW Galois attachments, Rankin–Selberg/Shahidi/Belt/Takeda analytic `L`-function properties, Newton–Thorne symmetric powers, Ramakrishnan/Kim–Shahidi transfers, Pitale–Saha–Schmidt Siegel lifts, Pilloni–Stroh modularity, Tate lifting, Brauer induction, and Wiener–Ikehara) remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 19 unconditional component declarations in `SolvableBaseChange`.
 
-For any finite solvable Galois extension $L/F$ of totally real or CM number fields and any intermediate field $E$—without assuming $E/F$ is normal, restricting the Galois group, or imposing polarization—I construct strong isobaric base change from $F$ to $E$ for every regular algebraic cuspidal representation of $\mathrm{GL}_n$ with $n \le 5$. In arbitrary rank, strong base change holds whenever each cuspidal constituent over $L$ has at most one irreducible Galois summand of dimension greater than one at one coefficient prime, and unbounded-degree cuspidal automorphic induction holds under the same condition together with regularity of the combined infinity types above every base embedding, matching all local Langlands parameters. Without regularity, agreement at almost all places determines every local parameter, including monodromy, in all ranks for unitary base change, induction, and Artin matches. Applications yield all symmetric powers, non-regular tensors, genus-two Siegel lifts, and joint Sato–Tate and Chebotarev equidistribution.
-
-## Files
-
-- `paper/Goel_solvable_base_change_normality_barrier_v1.02.pdf` (MD5 `e105016e419c4764fd66a4d17e3146c9`)
-- `paper/Goel_solvable_base_change_normality_barrier_v1.02.tex` (MD5 `463e2cbe692fcb1a4e564bf450176ece`)
-
-## License
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

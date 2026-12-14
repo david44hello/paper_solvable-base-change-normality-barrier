@@ -1,0 +1,181 @@
+version: v0.4
+project:
+  name: Unregularized local Langlands monodromy peeling, primitive solvable semidirect reduction, rank-4/5 virtual Satake cancellation, unipotent subspace stabilization, and central A5 projective classification for solvable base change
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional SolvableBaseChange proof modules (InfinitesimalAndWeil,
+    PrimitiveAndPerm, Rank4And5, LocalPeeling, ApplicationsCore, and
+    AppendixA5, backed by Defs.Core, with zero conditional global interfaces).
+    Lean proves five unconditional pure-Mathlib mathematical pillars of
+    Sections 2-7 and Appendix A of Langlands Base Change Breaks the Normality
+    Barrier in Solvable Extensions: (1) semisimple Weil support injectivity
+    (Lemma 2.2), unregularized SL_2 monodromy-kernel endpoint peeling
+    injectivity on paired unitary generic blocks (Lemma 6.1), and infinite
+    vertical pole progressions escaping any finite horizontal set (Lemma 6.4);
+    (2) prime-index normal orbit dichotomy (Section 3.1), primitive solvable
+    semidirect reduction G = N semidirect H with elementary abelian regular N
+    and strict closure drops (Section 4.3), and exact complex permutation
+    character decomposition with Frobenius cycle Euler polynomial and trace
+    formula (Section 4.4); (3) rank-4 (2+2) and rank-5 (2+3, 2+2+1) virtual
+    Satake exterior-square cancellation, division-free Laurent identities,
+    unconditional 3-element multiset elimination, and three-involution common
+    descent (Sections 5.2-5.4); (4) characteristic-zero unipotent subspace
+    stabilization (Lemma 7.4), Sym^m infinitesimal exponent regularity
+    (Proposition 7.1), and degree-2 Siegel spin/standard pairwise-sum identity
+    (Corollary 7.5); and (5) finite central extensions of A_5 commutator
+    structure (Lemma 7.7), Klein-four central lift commutator kappa^2 = 1 and
+    concrete SU(2) half-turn lifts, SO(4) 5-cycle golden roots, and complete
+    9-type projective character-norm orthogonality and row separation
+    (Proposition A.1). External cited theorems from the Langlands program
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.RT]
+  msc2020: [11F70, 11F80, 11R39, 11F46, 20D10]
+sources:
+- title: "Langlands Base Change Breaks the Normality Barrier in Solvable Extensions"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25184769
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25184769
+  relationship: formalizes
+  note: >-
+    Public v1.02 TeX (main commit 06f3a7b43a35e2672b4287ddd29ce9d402ed7a0f,
+    paper/Goel_solvable_base_change_normality_barrier_v1.02.tex), Sections 2-7
+    and Appendix A: Lemmas 2.2, 6.1, 6.4, 7.4, 7.7; Propositions 7.1, A.1;
+    Corollary 7.5; and Sections 3.1, 4.3-4.4, 5.2-5.4.
+- title: "Solvable base change"
+  authors: [Laurent Clozel, Conjeeveram S. Rajan]
+  id: 10.1515/crelle-2020-0023
+  type: paper
+  location: https://doi.org/10.1515/crelle-2020-0023
+  relationship: background
+  note: Prior solvable base change in normal towers over totally real and CM fields.
+- title: "Potential automorphy and change of weight"
+  authors: [Thomas Barnet-Lamb, Toby Gee, David Geraghty, Richard Taylor]
+  id: 10.4007/annals.2014.179.2.3
+  type: paper
+  location: https://doi.org/10.4007/annals.2014.179.2.3
+  relationship: background
+  note: Polarized potential automorphy and Galois representation framework.
+- title: "On the rigid cohomology of certain Shimura varieties"
+  authors: [Michael Harris, Kai-Wen Lan, Richard Taylor, Jack Thorne]
+  id: 10.1186/s40687-016-0078-5
+  type: paper
+  location: https://doi.org/10.1186/s40687-016-0078-5
+  relationship: background
+  note: Galois representations attached to regular algebraic cuspidal representations of GL_n.
+- title: "Une preuve simple des conjectures de Langlands pour GL(n) sur un corps p-adique"
+  authors: [Guy Henniart]
+  id: 10.1007/s002220050012
+  type: paper
+  location: https://doi.org/10.1007/s002220050012
+  relationship: background
+  note: Local Langlands correspondence for GL_n over p-adic fields.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Unregularized local Langlands monodromy peeling, primitive solvable semidirect reduction, rank-4/5 virtual Satake cancellation, unipotent subspace stabilization, and central A5 projective classification
+  abstract: >-
+    Lean proves five unconditional pure-Mathlib mathematical pillars of
+    Sections 2-7 and Appendix A of Langlands Base Change Breaks the Normality
+    Barrier in Solvable Extensions: semisimple Weil support injectivity and
+    unregularized SL_2 monodromy-kernel endpoint peeling injectivity, primitive
+    solvable semidirect reduction with complex permutation-character and
+    Frobenius cycle Euler identities, rank-4 and rank-5 virtual Satake
+    cancellation with division-free Laurent identities and three-CM common
+    descent, characteristic-zero unipotent subspace stabilization with Sym^m
+    and degree-2 Siegel exponents, and finite central A_5 extension commutator
+    structure with SU(2) half-turns, SO(4) golden roots, and 9-type projective
+    character-norm separation, using zero custom definitions and zero custom
+    axioms.
+status:
+  completeness: partial
+  scope: >-
+    SolvableBaseChangeTarget.solvable_base_change_core_engines alone is
+    compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms are used. RegistryChallenge imports only Mathlib and
+    contains one intentional comparison placeholder. RegistrySolution imports
+    Mathlib together with the unconditional modules
+    SolvableBaseChange.Proofs.{InfinitesimalAndWeil,PrimitiveAndPerm,Rank4And5,
+    LocalPeeling,ApplicationsCore,AppendixA5} (backed by
+    SolvableBaseChange.Defs.Core), with zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone SolvableBaseChangeTarget formalization and its
+      unconditional SolvableBaseChange proof modules. Separate Google Gemini
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes the five unconditional pure-Mathlib
+    mathematical pillars of Sections 2-7 and Appendix A (Lemmas 2.2, 6.1, 6.4,
+    7.4, 7.7; Propositions 7.1, A.1; Corollary 7.5; and Sections 3.1, 4.3-4.4,
+    5.2-5.4) verbatim with zero custom definitions. External cited theorems
+    from the Langlands program (Arthur-Clozel cyclic transfer, HLTT/Varma/AHTW
+    Galois attachments, Rankin-Selberg/Shahidi/Belt/Takeda analytic L-function
+    properties, Newton-Thorne symmetric powers, Ramakrishnan/Kim-Shahidi
+    transfers, Pitale-Saha-Schmidt Siegel lifts, Pilloni-Stroh modularity, Tate
+    lifting, Brauer induction, and Wiener-Ikehara) remain outside the
+    comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five pillars of
+    SolvableBaseChangeTarget.solvable_base_change_core_engines and verified
+    exact scope and printed numbering against public v1.02.
+alignment:
+  namespace: SolvableBaseChangeTarget
+  statements:
+  - source: >-
+      (1) Semisimple Weil support injectivity (Lemma 2.2), unregularized SL_2
+      monodromy-kernel endpoint peeling injectivity on paired unitary generic
+      blocks (Lemma 6.1), and infinite vertical pole progressions escaping any
+      finite horizontal set (Lemma 6.4). (2) Prime-index normal orbit dichotomy
+      (Section 3.1), primitive solvable semidirect reduction G = N semidirect H
+      with regular elementary abelian N and strict closure drops (Section 4.3),
+      and exact complex permutation-character decomposition with Frobenius
+      cycle Euler polynomial and trace formula (Section 4.4). (3) Rank-4 (2+2)
+      and rank-5 (2+3, 2+2+1) virtual Satake cancellation, division-free
+      Laurent identities, unconditional 3-element multiset elimination, and
+      three-involution common descent (Sections 5.2-5.4). (4) Characteristic-0
+      unipotent subspace stabilization (Lemma 7.4), Sym^m infinitesimal
+      exponents (Proposition 7.1), and degree-2 Siegel spin/standard
+      6-pairwise-sum identity (Corollary 7.5). (5) Finite central extensions of
+      A_5 commutator structure (Lemma 7.7), Klein-four lift commutator kappa^2
+      = 1, concrete SU(2) half-turns, SO(4) 5-cycle golden roots, and 9-type
+      projective character-norm orthogonality and separation (Proposition A.1).
+    lean: SolvableBaseChangeTarget.solvable_base_change_core_engines
+    module: RegistryChallenge
+    status: proved
