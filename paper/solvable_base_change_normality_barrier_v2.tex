@@ -53,17 +53,26 @@
 
 \title[Langlands Base Change Breaks the Normality Barrier]{Langlands Base Change Breaks the Normality Barrier in Solvable Extensions}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 14, 2026. This version: December 14, 2026.}
+\dedicatory{\normalfont\footnotesize First version: December 14, 2026.\textsuperscript{\normalfont 1} This version: December 17, 2026.}
 \subjclass[2020]{Primary 11F70, 11F80; Secondary 11F41, 11F46, 11F66, 11R39, 22E55}
 \keywords{Langlands functoriality, solvable base change, automorphic induction, non-normal extensions, local Langlands correspondence, Weil--Deligne monodromy, Sato--Tate equidistribution}
 
 \begin{document}
 
 \begin{abstract}
-For any finite solvable Galois extension $L/F$ of totally real or CM number fields and any intermediate field $E$---without assuming $E/F$ is normal, restricting the Galois group, or imposing polarization---I construct strong isobaric base change from $F$ to $E$ for every regular algebraic cuspidal representation of $\GL_n$ with $n \le 5$. In arbitrary rank, strong base change holds whenever each cuspidal constituent over $L$ has at most one irreducible Galois summand of dimension greater than one at one coefficient prime, and unbounded-degree cuspidal automorphic induction holds under the same condition together with regularity of the combined infinity types above every base embedding, matching all local Langlands parameters. Without regularity, agreement at almost all places determines every local parameter, including monodromy, in all ranks for unitary base change, induction, and Artin matches. Applications yield all symmetric powers, non-regular tensors, genus-two Siegel lifts, and joint Sato--Tate and Chebotarev equidistribution.
+For any finite solvable Galois extension $L/F$ of totally real or CM number fields and any intermediate field $E$---without assuming $E/F$ is normal, restricting the Galois group, or imposing polarization---I construct strong isobaric base change from $F$ to $E$ for every regular algebraic cuspidal representation of $\GL_n$ with $n \le 5$. In arbitrary rank, strong base change holds whenever each cuspidal constituent over $L$ has at most one irreducible Galois summand of dimension greater than one at one coefficient prime, and unbounded-degree cuspidal automorphic induction holds under the same condition together with regularity of the combined infinity types above every base embedding, matching all local Langlands parameters. Without regularity, agreement at almost all places determines every local parameter, including monodromy, in all ranks for unitary base change, induction, and Artin matches. Applications yield all symmetric powers, non-regular tensors, genus-two Siegel lifts, and joint Sato--Tate and Chebotarev equidistribution. Selected algebraic and combinatorial steps of the proofs are verified in Lean.\footnotemark[2]
 \end{abstract}
 
 \maketitle
+\footnotetext[1]{Public chronology (all times UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item 2026-12-14, 09:22 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier}).
+\item 2026-12-14, 09:44 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25184770}{doi:10.5281/zenodo.25184770} (latest version at \href{https://doi.org/10.5281/zenodo.25184769}{doi:10.5281/zenodo.25184769}).
+\item 2026-12-14, 09:54 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.02004v1}{hexagon:2612.02004v1} (published live at 19:16 UTC the same day).
+\item 2026-12-14, 16:44 UTC --- Lean 4 formalization (GitHub tag \texttt{v2.01}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v2.01/lean}).
+\item 2026-12-17, 22:17 UTC --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25349506}{doi:10.5281/zenodo.25349506} (this version; adds the Lean statement to the Abstract and page~1).
+\end{itemize}}
+\footnotetext[2]{Selected algebraic and combinatorial steps of the proofs in this paper are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v2.01/lean}). Details: one compared theorem, stated with Mathlib definitions only, proves five self-contained ingredients: (i)~the unitary-block combinatorics behind Lemmas~\ref{lem:weil-support} and~\ref{lem:local-peel} and the pole progressions in the proof of Lemma~\ref{lem:isolate-factor}; (ii)~the orbit dichotomy, primitive solvable reduction, and permutation-character and cycle identities of Sections~\ref{sec:orbit-ext} and~\ref{sec:field-ind}--\ref{sec:perm-id}; (iii)~the Satake cancellation, Laurent, multiset-elimination, and common-descent steps of Sections~\ref{sec:rank4}--\ref{sec:real-to-cm}, with the orders at $s=1$ in Section~\ref{sec:rank4} taken as hypotheses; (iv)~the unipotent step in the proof of Lemma~\ref{lem:inertia-unram} and the exponent lists behind Proposition~\ref{prop:sym} and Corollary~\ref{cor:siegel}; (v)~the commutator facts for central extensions of $A_5$ and the norm and separation checks for the nine squared-trace profiles of Proposition~\ref{prop:a5-types}. Everything else remains outside Lean: the inputs from the literature, the paper's own analytic arguments (including the pole-order computations behind~(iii) and the monodromy recovery in Lemma~\ref{lem:local-peel}), the modelling of local parameters and characters by these finite objects, and hence the deductions of Theorems~\ref{thm:A}--\ref{thm:D} and of Section~\ref{sec:apps}.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1400,7 +1409,7 @@ Given any central character $\psi$ of $C$, select the row of~\eqref{eq:a5-table}
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{BLGGT}
 
