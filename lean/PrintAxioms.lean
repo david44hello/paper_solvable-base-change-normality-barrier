@@ -1,0 +1,65 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import SolvableBaseChange
+import RegistrySolution
+
+#check @SolvableBaseChangeTarget.solvable_base_change_core_engines
+#print axioms SolvableBaseChangeTarget.solvable_base_change_core_engines
+
+#check @SolvableBaseChange.lem_2_2_weil_support_nested_and_injective_proved
+#print axioms SolvableBaseChange.lem_2_2_weil_support_nested_and_injective_proved
+
+#check @SolvableBaseChange.lem_6_1_local_peel_min_and_bucket_proved
+#print axioms SolvableBaseChange.lem_6_1_local_peel_min_and_bucket_proved
+
+#check @SolvableBaseChange.lem_6_1_local_peel_injective_proved
+#print axioms SolvableBaseChange.lem_6_1_local_peel_injective_proved
+
+#check @SolvableBaseChange.lem_6_4_finite_rational_vertical_poles_proved
+#print axioms SolvableBaseChange.lem_6_4_finite_rational_vertical_poles_proved
+
+#check @SolvableBaseChange.lem_3_1_prime_cyclic_orbit_dichotomy_proved
+#print axioms SolvableBaseChange.lem_3_1_prime_cyclic_orbit_dichotomy_proved
+
+#check @SolvableBaseChange.thm_4_3_prim_solvable_semidirect_proved
+#print axioms SolvableBaseChange.thm_4_3_prim_solvable_semidirect_proved
+
+#check @SolvableBaseChange.thm_4_4_perm_char_decomp_and_cycle_euler_proved
+#print axioms SolvableBaseChange.thm_4_4_perm_char_decomp_and_cycle_euler_proved
+
+#check @SolvableBaseChange.thm_5_2_rk4_ext_sq_and_dual_proved
+#print axioms SolvableBaseChange.thm_5_2_rk4_ext_sq_and_dual_proved
+
+#check @SolvableBaseChange.thm_5_3_rk5_23_virtual_identity_and_cancel_proved
+#print axioms SolvableBaseChange.thm_5_3_rk5_23_virtual_identity_and_cancel_proved
+
+#check @SolvableBaseChange.thm_5_3_rk5_221_laurent_and_virtual_identity_proved
+#print axioms SolvableBaseChange.thm_5_3_rk5_221_laurent_and_virtual_identity_proved
+
+#check @SolvableBaseChange.thm_5_3_rk5_221_unitarity_multiset_and_line_proved
+#print axioms SolvableBaseChange.thm_5_3_rk5_221_unitarity_multiset_and_line_proved
+
+#check @SolvableBaseChange.thm_5_4_three_aux_cm_common_descent_proved
+#print axioms SolvableBaseChange.thm_5_4_three_aux_cm_common_descent_proved
+
+#check @SolvableBaseChange.lem_7_4_unipotent_perm_fixes_subspace_proved
+#print axioms SolvableBaseChange.lem_7_4_unipotent_perm_fixes_subspace_proved
+
+#check @SolvableBaseChange.lem_7_1_sym_exponents_and_obstruction_proved
+#print axioms SolvableBaseChange.lem_7_1_sym_exponents_and_obstruction_proved
+
+#check @SolvableBaseChange.lem_7_5_siegel_spin_and_std_exponents_proved
+#print axioms SolvableBaseChange.lem_7_5_siegel_spin_and_std_exponents_proved
+
+#check @SolvableBaseChange.lem_A_1_a5_central_ext_commutator_proved
+#print axioms SolvableBaseChange.lem_A_1_a5_central_ext_commutator_proved
+
+#check @SolvableBaseChange.lem_A_1_klein_commutator_and_su2_proved
+#print axioms SolvableBaseChange.lem_A_1_klein_commutator_and_su2_proved
+
+#check @SolvableBaseChange.lem_A_1_so4_five_cycle_golden_roots_proved
+#print axioms SolvableBaseChange.lem_A_1_so4_five_cycle_golden_roots_proved
+
+#check @SolvableBaseChange.thm_A_1_a5_nine_projective_types_complete_proved
+#print axioms SolvableBaseChange.thm_A_1_a5_nine_projective_types_complete_proved
