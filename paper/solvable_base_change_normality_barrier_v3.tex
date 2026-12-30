@@ -53,26 +53,24 @@
 
 \title[Langlands Base Change Breaks the Normality Barrier]{Langlands Base Change Breaks the Normality Barrier in Solvable Extensions}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 14, 2026.\textsuperscript{\normalfont 1} This version: December 17, 2026.}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.25184770}{December 14, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/TUOBS.PIMAK}{mathpreprints.org/TUOBS.PIMAK}}
 \subjclass[2020]{Primary 11F70, 11F80; Secondary 11F41, 11F46, 11F66, 11R39, 22E55}
 \keywords{Langlands functoriality, solvable base change, automorphic induction, non-normal extensions, local Langlands correspondence, Weil--Deligne monodromy, Sato--Tate equidistribution}
 
 \begin{document}
 
 \begin{abstract}
-For any finite solvable Galois extension $L/F$ of totally real or CM number fields and any intermediate field $E$---without assuming $E/F$ is normal, restricting the Galois group, or imposing polarization---I construct strong isobaric base change from $F$ to $E$ for every regular algebraic cuspidal representation of $\GL_n$ with $n \le 5$. In arbitrary rank, strong base change holds whenever each cuspidal constituent over $L$ has at most one irreducible Galois summand of dimension greater than one at one coefficient prime, and unbounded-degree cuspidal automorphic induction holds under the same condition together with regularity of the combined infinity types above every base embedding, matching all local Langlands parameters. Without regularity, agreement at almost all places determines every local parameter, including monodromy, in all ranks for unitary base change, induction, and Artin matches. Applications yield all symmetric powers, non-regular tensors, genus-two Siegel lifts, and joint Sato--Tate and Chebotarev equidistribution. Selected algebraic and combinatorial steps of the proofs are verified in Lean.\footnotemark[2]
+For any finite solvable Galois extension $L/F$ of totally real or CM number fields and any intermediate field $E$---without assuming $E/F$ is normal, restricting the Galois group, or imposing polarization---I construct strong isobaric base change from $F$ to $E$ for every regular algebraic cuspidal representation of $\GL_n$ with $n \le 5$. In arbitrary rank, strong base change holds whenever each cuspidal constituent over $L$ has at most one irreducible Galois summand of dimension greater than one at one coefficient prime, and unbounded-degree cuspidal automorphic induction holds under the same condition together with regularity of the combined infinity types above every base embedding, matching all local Langlands parameters. Without regularity, agreement at almost all places determines every local parameter, including monodromy, in all ranks for unitary base change, induction, and Artin matches. Applications yield all symmetric powers, non-regular tensors, genus-two Siegel lifts, and joint Sato--Tate and Chebotarev equidistribution.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\footnotetext[1]{Public chronology (all times UTC):
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TUOBS.PIMAK}{mathpreprints.org/TUOBS.PIMAK} and \href{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item 2026-12-14, 09:22 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier}).
-\item 2026-12-14, 09:44 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25184770}{doi:10.5281/zenodo.25184770} (latest version at \href{https://doi.org/10.5281/zenodo.25184769}{doi:10.5281/zenodo.25184769}).
-\item 2026-12-14, 09:54 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.02004v1}{hexagon:2612.02004v1} (published live at 19:16 UTC the same day).
-\item 2026-12-14, 16:44 UTC --- Lean 4 formalization (GitHub tag \texttt{v2.01}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v2.01/lean}).
-\item 2026-12-17, 22:17 UTC --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25349506}{doi:10.5281/zenodo.25349506} (this version; adds the Lean statement to the Abstract and page~1).
+\item \textbf{2026-12-14, 09:44 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25184770}{doi:10.5281/zenodo.25184770} (latest \href{https://doi.org/10.5281/zenodo.25184769}{25184769}) \textperiodcentered{} \href{https://hexagonmath.org/2612.02004v1}{hexagon:2612.02004v1} \textperiodcentered{} \href{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v1.03}{GitHub v1.03}
+\item \textbf{2026-12-17, 22:17 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25349506}{doi:10.5281/zenodo.25349506} \textperiodcentered{} \href{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v2}{GitHub v2}
+\item \textbf{2026-12-30, 22:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25811641}{doi:10.5281/zenodo.25811641} \textperiodcentered{} \href{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Selected algebraic and combinatorial steps of the proofs in this paper are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/v2.01/lean}). Details: one compared theorem, stated with Mathlib definitions only, proves five self-contained ingredients: (i)~the unitary-block combinatorics behind Lemmas~\ref{lem:weil-support} and~\ref{lem:local-peel} and the pole progressions in the proof of Lemma~\ref{lem:isolate-factor}; (ii)~the orbit dichotomy, primitive solvable reduction, and permutation-character and cycle identities of Sections~\ref{sec:orbit-ext} and~\ref{sec:field-ind}--\ref{sec:perm-id}; (iii)~the Satake cancellation, Laurent, multiset-elimination, and common-descent steps of Sections~\ref{sec:rank4}--\ref{sec:real-to-cm}, with the orders at $s=1$ in Section~\ref{sec:rank4} taken as hypotheses; (iv)~the unipotent step in the proof of Lemma~\ref{lem:inertia-unram} and the exponent lists behind Proposition~\ref{prop:sym} and Corollary~\ref{cor:siegel}; (v)~the commutator facts for central extensions of $A_5$ and the norm and separation checks for the nine squared-trace profiles of Proposition~\ref{prop:a5-types}. Everything else remains outside Lean: the inputs from the literature, the paper's own analytic arguments (including the pole-order computations behind~(iii) and the monodromy recovery in Lemma~\ref{lem:local-peel}), the modelling of local parameters and characters by these finite objects, and hence the deductions of Theorems~\ref{thm:A}--\ref{thm:D} and of Section~\ref{sec:apps}.}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_solvable-base-change-normality-barrier/tree/main/lean}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1368,6 +1366,8 @@ Second, the automorphic irreducibility conjecture predicts that every regular al
 Let $L/F$ be any finite solvable Galois extension of number fields and $E$ any intermediate field. Every cuspidal automorphic representation of $\GL_n(\mathbb{A}_F)$ admits a strong isobaric base change to $E$ satisfying~\eqref{eq:bc-def}, and every cuspidal automorphic representation of $\GL_m(\mathbb{A}_E)$ admits a strong isobaric automorphic induction to $F$ satisfying~\eqref{eq:ind-def}.
 \end{conjecture}
 
+\noindent\emph{Added note on Conjecture~\ref{conj:all-rank}.} Subsequent to our first version (December~14, 2026), Sayed Barez~\cite{Bar26} (December~26, 2026) claims base change and automorphic induction for every cubic extension of number fields---including non-normal extensions---for all unitary cuspidal representations in every rank, without condition~(H), regularity, or the totally real/CM restriction (and hence for towers of quadratic and cubic steps in his Corollary~1.1); as noted there, the method does not reduce arbitrary quartic extensions, so Conjecture~\ref{conj:all-rank} remains open in general, and we have not independently verified that proof. In related subsequent work on Artin holomorphy, Baiying Liu~\cite{Liu26} (December~16, 2026) applies Theorem~\ref{thm:D}(1) of the present paper and independently obtains the solvable degree-five Artin holomorphy result of our companion work, comparing the two proofs.
+
 Third, in Proposition~\ref{prop:fin-twist}(2) and Theorem~\ref{thm:st-cheb}, Brauer induction yields meromorphy and nonvanishing on $\RePart s\ge 1$ for every finite twist $L_{F,\mathrm{fin}}(s,\pi\otimes\rho)$ factoring through $\Gal(L/F)$, which is enough for Wiener--Ikehara equidistribution, but non-monomial representations $\rho$ introduce negative coefficients in Brauer induction whose denominator factors could potentially vanish inside the critical strip $0<\RePart s<1$:
 
 \begin{openquestion}\label{oq:entire-twists}
@@ -1409,7 +1409,7 @@ Given any central character $\psi$ of $C$, select the row of~\eqref{eq:a5-table}
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{BLGGT}
 
@@ -1418,6 +1418,9 @@ J.~Arthur and L.~Clozel, \emph{Simple Algebras, Base Change, and the Advanced Th
 
 \bibitem[AHTW]{AHTW}
 L.~A'Campo, B.~Hevesi, J.~A.~Thorne, and D.~Whitmore, \emph{Local-global compatibility of automorphic Galois representations over CM fields at $p$}, preprint (July 2026), \href{https://arxiv.org/abs/2607.11763}{arXiv:2607.11763v1}.
+
+\bibitem[Bar]{Bar26}
+S.~Barez, \emph{Automorphic Induction and Base Change for Cubic Extensions in Every Rank}, Hexagon Math (December~26, 2026), \href{https://hexagonmath.org/2612.08713}{hexagon:2612.08713}.
 
 \bibitem[BB]{BB}
 V.~Blomer and F.~Brumley, \emph{On the Ramanujan conjecture over number fields}, Ann.\ of Math.~(2) \textbf{174} (2011), 581--605, \href{https://arxiv.org/abs/1003.0559}{arXiv:1003.0559}.
@@ -1478,6 +1481,9 @@ H.~H.~Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and th
 
 \bibitem[KS]{KS}
 H.~H.~Kim and F.~Shahidi, \emph{Functorial products for $\mathrm{GL}_2\times\mathrm{GL}_3$ and the symmetric cube for $\mathrm{GL}_2$}, Ann.\ of Math.~(2) \textbf{155} (2002), 837--893, \href{https://arxiv.org/abs/math/0409607}{arXiv:math/0409607}.
+
+\bibitem[Liu]{Liu26}
+B.~Liu, \emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications}, Hexagon Math (December~16, 2026), \href{https://hexagonmath.org/2612.02665v1}{hexagon:2612.02665v1}.
 
 \bibitem[Ma]{Ma}
 K.~Martin, \emph{Strong local--global phenomena for Galois and automorphic representations}, RIMS K\^oky\^uroku (2015), \href{https://kimballmartin.github.io/papers/rims2015.pdf}{kimballmartin.github.io/papers/rims2015.pdf}.
